@@ -1,0 +1,1398 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "Barangay Document Request System",
+  "collectionId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+  "dateExported": "2026-12-18T09:45:00.000Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "3942d494-ef6c-4252-9ff8-eec340bbf51b",
+      "name": "1. Residents",
+      "containerId": "",
+      "created": "2026-12-18T09:45:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "7b95ecb6-be62-4753-938b-16886f804daf",
+      "name": "2. Document types",
+      "containerId": "",
+      "created": "2026-12-18T09:45:00.000Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "3. Document requests",
+      "containerId": "",
+      "created": "2026-12-18T09:45:00.000Z",
+      "sortNum": 30000
+    },
+    {
+      "_id": "1a5be775-bc0a-4bd0-a612-5433ff219052",
+      "name": "4. Dashboard and unknown address",
+      "containerId": "",
+      "created": "2026-12-18T09:45:00.000Z",
+      "sortNum": 40000
+    },
+    {
+      "_id": "9046c8a2-122e-4f0b-b821-ba2c9aa8ff36",
+      "name": "5. Delete (run last)",
+      "containerId": "",
+      "created": "2026-12-18T09:45:00.000Z",
+      "sortNum": 50000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "5f8485ef-3833-4525-abd3-43add989943f",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "3942d494-ef6c-4252-9ff8-eec340bbf51b",
+      "name": "List residents",
+      "url": "{{baseUrl}}/residents?page=1&limit=5",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "page",
+          "value": "1",
+          "isPath": false
+        },
+        {
+          "name": "limit",
+          "value": "5",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data",
+          "action": "istype",
+          "value": "array"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination",
+          "action": "istype",
+          "value": "object"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination.limit",
+          "action": "equal",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "_id": "e8572355-b803-431d-a03e-00b903783310",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "3942d494-ef6c-4252-9ff8-eec340bbf51b",
+      "name": "Search residents",
+      "url": "{{baseUrl}}/residents?search=cruz",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "search",
+          "value": "cruz",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.0.lastName",
+          "action": "equal",
+          "value": "Dela Cruz"
+        }
+      ]
+    },
+    {
+      "_id": "3d834e3f-abc7-422d-a2e6-d1212065b8ad",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "3942d494-ef6c-4252-9ff8-eec340bbf51b",
+      "name": "Create resident",
+      "url": "{{baseUrl}}/residents",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{residentId}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"firstName\": \"Andrea\",\n  \"middleName\": \"Lim\",\n  \"lastName\": \"Evangelista\",\n  \"birthDate\": \"2002-04-18\",\n  \"sex\": \"Female\",\n  \"civilStatus\": \"Single\",\n  \"address\": \"9 Acacia St.\",\n  \"purok\": \"Purok 2\",\n  \"contactNumber\": \"09170009999\",\n  \"email\": \"andrea@example.com\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "7937881e-209c-4814-9b30-c31960237e68",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "3942d494-ef6c-4252-9ff8-eec340bbf51b",
+      "name": "Get resident",
+      "url": "{{baseUrl}}/residents/{{residentId}}",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.firstName",
+          "action": "equal",
+          "value": "Andrea"
+        }
+      ]
+    },
+    {
+      "_id": "86ccb1cd-b8a3-4a9c-ad42-e110eca669ac",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "3942d494-ef6c-4252-9ff8-eec340bbf51b",
+      "name": "Update resident",
+      "url": "{{baseUrl}}/residents/{{residentId}}",
+      "method": "PUT",
+      "sortNum": 50000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.purok",
+          "action": "equal",
+          "value": "Purok 5"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"firstName\": \"Andrea\",\n  \"middleName\": \"Lim\",\n  \"lastName\": \"Evangelista\",\n  \"birthDate\": \"2002-04-18\",\n  \"sex\": \"Female\",\n  \"civilStatus\": \"Single\",\n  \"address\": \"9 Acacia St.\",\n  \"purok\": \"Purok 5\",\n  \"contactNumber\": \"09170009999\",\n  \"email\": \"andrea@example.com\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "7ea30c14-e167-48f8-be41-88adde1d8229",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "3942d494-ef6c-4252-9ff8-eec340bbf51b",
+      "name": "Error 400: invalid resident",
+      "url": "{{baseUrl}}/residents",
+      "method": "POST",
+      "sortNum": 60000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.fields.firstName",
+          "action": "istype",
+          "value": "string"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.fields.contactNumber",
+          "action": "istype",
+          "value": "string"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.fields.birthDate",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"firstName\": \"\",\n  \"middleName\": \"Lim\",\n  \"lastName\": \"Evangelista\",\n  \"birthDate\": \"2999-01-01\",\n  \"sex\": \"Female\",\n  \"civilStatus\": \"Single\",\n  \"address\": \"9 Acacia St.\",\n  \"purok\": \"Purok 2\",\n  \"contactNumber\": \"12345\",\n  \"email\": \"andrea@example.com\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "d2d7c86d-1fbe-4bb0-8b61-8f084d831891",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "3942d494-ef6c-4252-9ff8-eec340bbf51b",
+      "name": "Error 400: body is not valid JSON",
+      "url": "{{baseUrl}}/residents",
+      "method": "POST",
+      "sortNum": 70000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.message",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "body": {
+        "type": "text",
+        "raw": "{ \"firstName\": ",
+        "form": []
+      }
+    },
+    {
+      "_id": "05d1042f-29ee-45bc-b140-e14e539822b8",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "3942d494-ef6c-4252-9ff8-eec340bbf51b",
+      "name": "Error 400: ID is not a number",
+      "url": "{{baseUrl}}/residents/abc",
+      "method": "GET",
+      "sortNum": 80000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.message",
+          "action": "istype",
+          "value": "string"
+        }
+      ]
+    },
+    {
+      "_id": "22234271-e913-41f2-b28e-78abe159bbb7",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "3942d494-ef6c-4252-9ff8-eec340bbf51b",
+      "name": "Error 404: resident does not exist",
+      "url": "{{baseUrl}}/residents/999999",
+      "method": "GET",
+      "sortNum": 90000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.message",
+          "action": "istype",
+          "value": "string"
+        }
+      ]
+    },
+    {
+      "_id": "1cbac336-c645-46fd-a2c6-38074041fcb8",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "7b95ecb6-be62-4753-938b-16886f804daf",
+      "name": "List document types",
+      "url": "{{baseUrl}}/document-types",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data",
+          "action": "istype",
+          "value": "array"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination",
+          "action": "istype",
+          "value": "object"
+        }
+      ]
+    },
+    {
+      "_id": "03851d2d-4923-41ec-a8ae-758c6d28b81a",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "7b95ecb6-be62-4753-938b-16886f804daf",
+      "name": "List only offered types",
+      "url": "{{baseUrl}}/document-types?active=true",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "active",
+          "value": "true",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.0.isActive",
+          "action": "equal",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "_id": "06d224a4-0e4b-4341-8e67-69122b59fec3",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "7b95ecb6-be62-4753-938b-16886f804daf",
+      "name": "Create document type",
+      "url": "{{baseUrl}}/document-types",
+      "method": "POST",
+      "sortNum": 120000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{documentTypeId}}"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Good Moral Certificate (Thunder Client)\",\n  \"description\": \"Certifies that a resident has a good reputation in the barangay.\",\n  \"requirements\": \"Valid ID\",\n  \"fee\": 40,\n  \"processingDays\": 1,\n  \"isActive\": true\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "5c660809-c6df-4aee-98e6-bee65247dd81",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "7b95ecb6-be62-4753-938b-16886f804daf",
+      "name": "Get document type",
+      "url": "{{baseUrl}}/document-types/{{documentTypeId}}",
+      "method": "GET",
+      "sortNum": 130000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "79e586aa-1369-4624-90f1-6ef22f2726cd",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "7b95ecb6-be62-4753-938b-16886f804daf",
+      "name": "Update document type",
+      "url": "{{baseUrl}}/document-types/{{documentTypeId}}",
+      "method": "PUT",
+      "sortNum": 140000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.fee",
+          "action": "equal",
+          "value": "45.5"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Good Moral Certificate (Thunder Client)\",\n  \"description\": \"Certifies that a resident has a good reputation in the barangay.\",\n  \"requirements\": \"Valid ID\",\n  \"fee\": 45.5,\n  \"processingDays\": 1,\n  \"isActive\": true\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "8bc8b456-243b-488e-8066-95eb36c1aa0f",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "7b95ecb6-be62-4753-938b-16886f804daf",
+      "name": "Error 400: name already used",
+      "url": "{{baseUrl}}/document-types",
+      "method": "POST",
+      "sortNum": 150000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.fields.name",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Good Moral Certificate (Thunder Client)\",\n  \"description\": \"Certifies that a resident has a good reputation in the barangay.\",\n  \"requirements\": \"Valid ID\",\n  \"fee\": 40,\n  \"processingDays\": 1,\n  \"isActive\": true\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "1041d600-efc9-4e10-8724-4f6050ce9e3f",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "7b95ecb6-be62-4753-938b-16886f804daf",
+      "name": "Error 400: fee is not a number",
+      "url": "{{baseUrl}}/document-types",
+      "method": "POST",
+      "sortNum": 160000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.fields.fee",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Another certificate\",\n  \"description\": \"Certifies that a resident has a good reputation in the barangay.\",\n  \"requirements\": \"Valid ID\",\n  \"fee\": \"free\",\n  \"processingDays\": 1,\n  \"isActive\": true\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "18d696e2-340d-4d56-a513-7a7e69b68d7a",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "7b95ecb6-be62-4753-938b-16886f804daf",
+      "name": "Error 404: document type does not exist",
+      "url": "{{baseUrl}}/document-types/999999",
+      "method": "PUT",
+      "sortNum": 170000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.message",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Good Moral Certificate (Thunder Client)\",\n  \"description\": \"Certifies that a resident has a good reputation in the barangay.\",\n  \"requirements\": \"Valid ID\",\n  \"fee\": 40,\n  \"processingDays\": 1,\n  \"isActive\": true\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "01d80199-2633-44ed-a1d8-5f81ce29d657",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "List requests",
+      "url": "{{baseUrl}}/requests?page=1&limit=10",
+      "method": "GET",
+      "sortNum": 180000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "page",
+          "value": "1",
+          "isPath": false
+        },
+        {
+          "name": "limit",
+          "value": "10",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data",
+          "action": "istype",
+          "value": "array"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination",
+          "action": "istype",
+          "value": "object"
+        }
+      ]
+    },
+    {
+      "_id": "550aac52-fdea-4b79-a98f-210aeab9319c",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "Filter requests by status",
+      "url": "{{baseUrl}}/requests?status=Pending",
+      "method": "GET",
+      "sortNum": 190000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "status",
+          "value": "Pending",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.data.0.status",
+          "action": "equal",
+          "value": "Pending"
+        }
+      ]
+    },
+    {
+      "_id": "e8fcf26c-d899-4fe7-aa50-864cafc78734",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "Create request",
+      "url": "{{baseUrl}}/requests",
+      "method": "POST",
+      "sortNum": 200000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{requestId}}"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.totalFee",
+          "action": "equal",
+          "value": "91"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.status",
+          "action": "equal",
+          "value": "Pending"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.referenceNo",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"residentId\": {{residentId}},\n  \"documentTypeId\": {{documentTypeId}},\n  \"purpose\": \"Scholarship application\",\n  \"copies\": 2,\n  \"remarks\": null\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "be6f0e71-0f10-449d-88a9-fb3abf399642",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "Get request",
+      "url": "{{baseUrl}}/requests/{{requestId}}",
+      "method": "GET",
+      "sortNum": 210000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "599c8867-d77c-4e5f-89ef-f687edbdd4f9",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "List one resident's requests",
+      "url": "{{baseUrl}}/requests?residentId={{residentId}}",
+      "method": "GET",
+      "sortNum": 220000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [
+        {
+          "name": "residentId",
+          "value": "{{residentId}}",
+          "isPath": false
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.pagination.total",
+          "action": "equal",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "_id": "286396f8-b7d0-4a44-a6d0-e47d2b2db6ef",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "Update request",
+      "url": "{{baseUrl}}/requests/{{requestId}}",
+      "method": "PUT",
+      "sortNum": 230000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.totalFee",
+          "action": "equal",
+          "value": "45.5"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"residentId\": {{residentId}},\n  \"documentTypeId\": {{documentTypeId}},\n  \"purpose\": \"Scholarship application\",\n  \"copies\": 1,\n  \"remarks\": null\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "eec1ff14-9b39-403d-b63b-b45d2ff5cc68",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "Error 400: invalid request",
+      "url": "{{baseUrl}}/requests",
+      "method": "POST",
+      "sortNum": 240000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.fields.purpose",
+          "action": "istype",
+          "value": "string"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.fields.copies",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"residentId\": {{residentId}},\n  \"documentTypeId\": {{documentTypeId}},\n  \"purpose\": \"\",\n  \"copies\": 50,\n  \"remarks\": null\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "5867b8db-e3e6-4f3d-88e4-671ea781dc61",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "Error 400: resident does not exist",
+      "url": "{{baseUrl}}/requests",
+      "method": "POST",
+      "sortNum": 250000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.fields.residentId",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"residentId\": 999999,\n  \"documentTypeId\": {{documentTypeId}},\n  \"purpose\": \"Scholarship application\",\n  \"copies\": 2,\n  \"remarks\": null\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "53483d78-3eed-45fa-be84-a38419cbab21",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "Error 400: reject without a reason",
+      "url": "{{baseUrl}}/requests/{{requestId}}/status",
+      "method": "PATCH",
+      "sortNum": 260000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.fields.remarks",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"Rejected\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "12e5eb15-cb3a-42d1-93f7-c8413d334dd8",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "Error 409: skip from Pending to Released",
+      "url": "{{baseUrl}}/requests/{{requestId}}/status",
+      "method": "PATCH",
+      "sortNum": 270000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.message",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"Released\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "a84e3ed0-30ed-4eb4-aadc-268753227c76",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "Change status to Processing",
+      "url": "{{baseUrl}}/requests/{{requestId}}/status",
+      "method": "PATCH",
+      "sortNum": 280000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.status",
+          "action": "equal",
+          "value": "Processing"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"Processing\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "4c1367b7-7cb6-405a-af11-1c40d83c7d32",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "Change status to Ready",
+      "url": "{{baseUrl}}/requests/{{requestId}}/status",
+      "method": "PATCH",
+      "sortNum": 290000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.status",
+          "action": "equal",
+          "value": "Ready"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"Ready\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "298239cd-6d0c-46cb-a65d-17244baa2fc5",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "Change status to Released",
+      "url": "{{baseUrl}}/requests/{{requestId}}/status",
+      "method": "PATCH",
+      "sortNum": 300000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.releasedAt",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"Released\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "aea7d538-f3e1-438b-8613-73ea8a555d73",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "Error 409: edit a released request",
+      "url": "{{baseUrl}}/requests/{{requestId}}",
+      "method": "PUT",
+      "sortNum": 310000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.message",
+          "action": "istype",
+          "value": "string"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"residentId\": {{residentId}},\n  \"documentTypeId\": {{documentTypeId}},\n  \"purpose\": \"Scholarship application\",\n  \"copies\": 2,\n  \"remarks\": null\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "098973d6-335e-4c68-bd87-ecf8b805cbe8",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1327e89c-8953-4f8d-b2a3-0ae5effcaa42",
+      "name": "Error 404: request does not exist",
+      "url": "{{baseUrl}}/requests/999999",
+      "method": "GET",
+      "sortNum": 320000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.message",
+          "action": "istype",
+          "value": "string"
+        }
+      ]
+    },
+    {
+      "_id": "1090a165-cbbf-4aea-aa95-47408be81030",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1a5be775-bc0a-4bd0-a612-5433ff219052",
+      "name": "Get dashboard",
+      "url": "{{baseUrl}}/dashboard",
+      "method": "GET",
+      "sortNum": 330000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.statusCounts.Pending",
+          "action": "istype",
+          "value": "number"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.statusCounts.Rejected",
+          "action": "istype",
+          "value": "number"
+        }
+      ]
+    },
+    {
+      "_id": "ee55ea5a-2b79-4f82-b320-dc1e31da0771",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "1a5be775-bc0a-4bd0-a612-5433ff219052",
+      "name": "Error 404: no such endpoint",
+      "url": "{{baseUrl}}/nothing-here",
+      "method": "GET",
+      "sortNum": 340000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.message",
+          "action": "istype",
+          "value": "string"
+        }
+      ]
+    },
+    {
+      "_id": "66bbaa9a-2076-466e-8033-e9d117b8d683",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "9046c8a2-122e-4f0b-b821-ba2c9aa8ff36",
+      "name": "Error 409: resident still has requests",
+      "url": "{{baseUrl}}/residents/{{residentId}}",
+      "method": "DELETE",
+      "sortNum": 350000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.message",
+          "action": "istype",
+          "value": "string"
+        }
+      ]
+    },
+    {
+      "_id": "3043f1ef-c097-4f3f-b53f-dca70e8974ef",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "9046c8a2-122e-4f0b-b821-ba2c9aa8ff36",
+      "name": "Error 409: document type is in use",
+      "url": "{{baseUrl}}/document-types/{{documentTypeId}}",
+      "method": "DELETE",
+      "sortNum": 360000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.message",
+          "action": "istype",
+          "value": "string"
+        }
+      ]
+    },
+    {
+      "_id": "501f754c-190d-4047-a019-db3f18881d20",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "9046c8a2-122e-4f0b-b821-ba2c9aa8ff36",
+      "name": "Delete request",
+      "url": "{{baseUrl}}/requests/{{requestId}}",
+      "method": "DELETE",
+      "sortNum": 370000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "204"
+        }
+      ]
+    },
+    {
+      "_id": "c9409231-7281-41ae-8caf-6f0c1bed9a20",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "9046c8a2-122e-4f0b-b821-ba2c9aa8ff36",
+      "name": "Delete resident",
+      "url": "{{baseUrl}}/residents/{{residentId}}",
+      "method": "DELETE",
+      "sortNum": 380000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "204"
+        }
+      ]
+    },
+    {
+      "_id": "0273ae0d-ef8b-4917-bd6b-b851e91789ba",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "9046c8a2-122e-4f0b-b821-ba2c9aa8ff36",
+      "name": "Delete document type",
+      "url": "{{baseUrl}}/document-types/{{documentTypeId}}",
+      "method": "DELETE",
+      "sortNum": 390000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "204"
+        }
+      ]
+    },
+    {
+      "_id": "545cc057-02fb-472c-8cce-514cb0e21f82",
+      "colId": "b22c719e-d3cb-4757-8a19-f221974295d6",
+      "containerId": "9046c8a2-122e-4f0b-b821-ba2c9aa8ff36",
+      "name": "Error 404: request was already deleted",
+      "url": "{{baseUrl}}/requests/{{requestId}}",
+      "method": "DELETE",
+      "sortNum": 400000,
+      "created": "2026-12-18T09:45:00.000Z",
+      "modified": "2026-12-18T09:45:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error.message",
+          "action": "istype",
+          "value": "string"
+        }
+      ]
+    }
+  ]
+}

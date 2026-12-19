@@ -1,0 +1,25 @@
+{
+  "clientName": "Thunder Client",
+  "envName": "Barangay local",
+  "envId": "af0f8ac3-7d66-4d7e-b20a-6fd3f6473786",
+  "dateExported": "2026-12-18T09:45:00.000Z",
+  "version": "1.2",
+  "data": [
+    {
+      "name": "baseUrl",
+      "value": "http://localhost:4000/api"
+    },
+    {
+      "name": "residentId",
+      "value": ""
+    },
+    {
+      "name": "documentTypeId",
+      "value": ""
+    },
+    {
+      "name": "requestId",
+      "value": ""
+    }
+  ]
+}
